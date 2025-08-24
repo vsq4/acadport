@@ -167,11 +167,15 @@
       background-color: #252525;
       padding: 25px;
       border-radius: 15px;
-      transition: transform 0.2s ease;
+      transition: all 0.3s ease;
+      cursor: pointer;
+      border: 2px solid transparent;
     }
     
     .feature-card:hover {
-      transform: translateY(-3px);
+      transform: translateY(-5px);
+      border-color: #00C9FF;
+      box-shadow: 0 8px 25px rgba(0,201,255,0.2);
     }
     
     .feature-icon {
@@ -442,25 +446,25 @@
         <p>Your comprehensive guide to understanding venture capital, from startup equity basics to breaking into the industry.</p>
         
         <div class="welcome-features">
-          <div class="feature-card">
+          <div class="feature-card" onclick="jumpToModule(1)">
             <div class="feature-icon">📊</div>
             <div class="feature-title">Equity Fundamentals</div>
             <p class="feature-desc">Learn how startup equity works and evolves through funding rounds with interactive visualizations.</p>
           </div>
           
-          <div class="feature-card">
+          <div class="feature-card" onclick="jumpToModule(2)">
             <div class="feature-icon">🔍</div>
             <div class="feature-title">VC Investment Criteria</div>
             <p class="feature-desc">Understand what venture capitalists look for when evaluating potential investments.</p>
           </div>
           
-          <div class="feature-card">
+          <div class="feature-card" onclick="jumpToModule(3)">
             <div class="feature-icon">🏆</div>
             <div class="feature-title">Success Stories</div>
             <p class="feature-desc">Study legendary companies that received VC funding and became industry giants.</p>
           </div>
           
-          <div class="feature-card">
+          <div class="feature-card" onclick="jumpToModule(4)">
             <div class="feature-icon">🚀</div>
             <div class="feature-title">Breaking Into VC</div>
             <p class="feature-desc">Discover proven pathways and strategies for starting a career in venture capital.</p>
@@ -722,6 +726,18 @@
     }
   ];
 
+  function jumpToModule(moduleIndex) {
+    // Show navigation banners
+    document.getElementById('navBanners').style.display = 'block';
+    // Load the specific module content directly
+    loadModule(moduleIndex);
+  }
+
+  function startModule(moduleIndex) {
+    document.getElementById('navBanners').style.display = 'block';
+    loadModule(moduleIndex);
+  }
+
   function startLearning() {
     document.getElementById('navBanners').style.display = 'block';
     loadModule(1);
@@ -756,7 +772,7 @@
     
     // Initialize specific module features
     if (moduleIndex === 1) {
-      setTimeout(() => initEquityChart(), 100);
+      initEquityChart();
     } else if (moduleIndex === 5) {
       initQuiz();
     }
